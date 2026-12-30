@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habib's Hair &amp; Beauty family salon Egra — Luxury Hair, Skin &amp; Bridal Studio</title>
+  <meta name="description" content="Habib's Hair &amp; Beauty family salon Egra — Rated 4.8 across 118 reviews. Rishi Bankim Sarani, opposite of Egra Jhatu Lal High School, Purushottampur, Egra, West Bengal 721429" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #0E0E12;
+      --gold: #D4AF37;
+      --gold-bright: #E8CD78;
+      --ivory: #F5F2EB;
+      --stone: #8E897E;
+      --line: rgba(212, 175, 55, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ivory); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--ivory); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Minimalist 3-Zone Header */
+    header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--line); background: rgba(7,7,9,0.92); backdrop-filter: blur(12px); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .brand { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 600; white-space: nowrap; }
+    .nav-links { display: flex; gap: 28px; font-size: 13px; font-weight: 500; color: var(--stone); }
+    .nav-links a:hover { color: var(--ivory); }
+    .btn-gold { background: var(--gold); color: #070709; border: none; padding: 11px 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; border-radius: 2px; transition: background 0.2s; white-space: nowrap; }
+    .btn-gold:hover { background: var(--gold-bright); }
+    .btn-outline { background: transparent; color: var(--ivory); border: 1px solid rgba(212,175,55,0.28); padding: 11px 22px; font-size: 12px; font-weight: 500; border-radius: 2px; transition: border-color 0.2s, color 0.2s; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-outline:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+
+    /* Motion */
+    @keyframes fadeUp { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+    @keyframes drift { 0%,100% { transform: scale(1.015); } 50% { transform: scale(1.05); } }
+    .hero-anim-1 { animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.04s both; }
+    .hero-anim-2 { animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.14s both; }
+    .hero-anim-3 { animation: fadeUp 0.85s cubic-bezier(0.16,1,0.3,1) 0.24s both; }
+    .marquee-bar { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #0A0A0D; padding: 13px 0; }
+    .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; gap: 36px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); }
+    .reveal { opacity: 0; transform: translate3d(0,20px,0); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translate3d(0,0,0); }
+
+    /* Minimalist Elite Frame */
+    .elite-frame { position: relative; background: var(--surface); border: 1px solid rgba(212,175,55,0.18); padding: 8px; transition: border-color 0.3s; cursor: pointer; }
+    .elite-frame:hover { border-color: rgba(232,205,120,0.5); }
+    .corner { position: absolute; width: 12px; height: 12px; pointer-events: none; z-index: 2; }
+    .c-tl { top: 0; left: 0; border-top: 1px solid var(--gold-bright); border-left: 1px solid var(--gold-bright); }
+    .c-tr { top: 0; right: 0; border-top: 1px solid var(--gold-bright); border-right: 1px solid var(--gold-bright); }
+    .c-bl { bottom: 0; left: 0; border-bottom: 1px solid var(--gold-bright); border-left: 1px solid var(--gold-bright); }
+    .c-br { bottom: 0; right: 0; border-bottom: 1px solid var(--gold-bright); border-right: 1px solid var(--gold-bright); }
+    .frame-inner { position: relative; overflow: hidden; height: 100%; background: #09090C; }
+    .frame-inner img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .elite-frame:hover .frame-inner img { transform: scale(1.035); }
+    .frame-scrim { position: absolute; inset: auto 0 0 0; padding: 48px 20px 18px; background: linear-gradient(to top, rgba(0,0,0,0.88), rgba(0,0,0,0.45) 60%, transparent); }
+    .frame-tag { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright); }
+    .frame-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-top: 4px; color: var(--ivory); }
+    .frame-cap { font-size: 12px; color: #D8D3C8; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Layout & Typography */
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 56px 0 48px; align-items: stretch; }
+    .kicker { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-bright); }
+    .hero-h1 { font-size: clamp(2.5rem, 4.2vw, 4.2rem); line-height: 1.04; margin-top: 16px; text-wrap: balance; }
+    .hero-lead { color: #A39E93; margin-top: 20px; font-size: 15px; max-width: 48ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .bench-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 48px; }
+    .bench-cell { padding: 24px 20px; border-right: 1px solid var(--line); }
+    .bench-cell:last-child { border-right: none; }
+    .bench-val { font-family: 'Cormorant Garamond', serif; font-size: 32px; }
+    .bench-lbl { font-size: 12px; color: var(--stone); margin-top: 4px; }
+
+    section.pad { padding: 96px 0; border-bottom: 1px solid var(--line); }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+    .sec-h2 { font-size: clamp(2rem, 3.2vw, 3.1rem); line-height: 1.1; margin-top: 10px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+    .tab-btn { background: transparent; border: none; color: var(--stone); padding: 9px 15px; font-size: 12px; font-weight: 500; border-radius: 2px; }
+    .tab-btn.active { background: var(--gold); color: #070709; font-weight: 600; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; margin-top: 44px; border-top: 1px solid var(--line); }
+    .service-row { border-bottom: 1px solid var(--line); padding: 26px 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .service-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .service-price { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--gold-bright); }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 44px; }
+    .pkg-card { border: 1px solid var(--line); background: var(--surface); padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+    .pkg-list { list-style: none; margin-top: 18px; display: grid; gap: 10px; font-size: 14px; color: #C8C2B6; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+    .span-2 { grid-column: span 2; }
+    .gallery-grid .frame-inner { height: 375px; }
+
+    .split-2 { display: grid; grid-template-columns: 5fr 7fr; gap: 44px; align-items: stretch; }
+    .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; }
+    .pillar { border-top: 1px solid var(--line); padding-top: 14px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+    .review-card { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-btn { width: 100%; background: none; border: none; color: var(--ivory); padding: 20px 0; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: 'Cormorant Garamond', serif; font-size: 22px; }
+    .faq-ans { padding-bottom: 20px; font-size: 14px; color: var(--stone); display: none; }
+    .faq-item.open .faq-ans { display: block; }
+
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .overlay.open { display: flex; }
+    .modal-box { background: #0C0C10; border: 1px solid rgba(212,175,55,0.28); max-width: 500px; width: 100%; padding: 28px; position: relative; }
+    .lightbox-box { background: #0C0C10; border: 1px solid rgba(212,175,55,0.28); max-width: 960px; width: 100%; padding: 20px; position: relative; }
+    .lightbox-box img { max-height: 66vh; width: auto; max-width: 100%; display: block; margin: 0 auto; }
+    .field { margin-top: 14px; }
+    .field label { display: block; font-size: 12px; color: #D8D3C8; margin-bottom: 6px; }
+    .field input, .field select { width: 100%; padding: 11px 13px; background: var(--surface); border: 1px solid var(--line); color: var(--ivory); font-family: inherit; font-size: 14px; }
+
+    .mobile-bar { display: none; position: fixed; inset: auto 0 0 0; height: 54px; background: rgba(7,7,9,0.96); border-top: 1px solid var(--line); z-index: 45; grid-template-columns: repeat(3, 1fr); }
+    .mobile-bar a, .mobile-bar button { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; border: none; background: transparent; color: var(--ivory); }
+    .mobile-bar .m-book { background: var(--gold); color: #070709; }
+
+    footer { background: #050507; padding: 52px 0; border-top: 1px solid var(--line); font-size: 12px; color: #6E695F; }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero-grid, .split-2, .services-grid, .pkg-grid, .gallery-grid, .reviews-grid, .pillars-grid { grid-template-columns: 1fr; }
+      .span-2 { grid-column: span 1; }
+      .bench-strip { grid-template-columns: 1fr 1fr; }
+      .mobile-bar { display: grid; }
+      footer { padding-bottom: 84px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">Habib's Egra</a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <button class="btn-gold" onclick="openBooking()">Book Appointment</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div style="display:flex;flex-direction:column;justify-content:space-between;padding:12px 0;">
+          <div>
+            <p class="kicker hero-anim-1">Purushottampur · Egra · West Bengal</p>
+            <h1 class="hero-h1 hero-anim-2">Habib's Hair &amp; Beauty family salon Egra</h1>
+            <p class="hero-lead hero-anim-3">
+              Five-star unisex hair design, mirror-shine keratin smoothening, bespoke nail artistry, and royal Bengali bridal couture opposite Egra Jhatu Lal High School.
+            </p>
+            <div class="hero-actions hero-anim-3">
+              <button class="btn-gold" onclick="openBooking()">Reserve Your Chair</button>
+              <a class="btn-outline tabular" href="tel:+919046174710">Call 090461 74710</a>
+            </div>
+          </div>
+          <p style="margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--stone);">
+            Rishi Bankim Sarani, Opp. Egra Jhatu Lal High School, Purushottampur · Open Daily · 10:00 AM – 8:30 PM
+          </p>
+        </div>
+
+        <div class="elite-frame" onclick="openLightboxByIndex(0)">
+          <span class="corner c-tl"></span><span class="corner c-tr"></span>
+          <span class="corner c-bl"></span><span class="corner c-br"></span>
+          <div class="frame-inner" style="min-height:460px;">
+            <img src="./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.45_AM__2__ff16118f.jpeg" alt="Habib's Egra Salon Interior" style="animation:drift 18s ease-in-out infinite;" />
+            <div class="frame-scrim">
+              <div class="frame-tag">Flagship Studio · Egra</div>
+              <div class="frame-title">Atelier Floor &amp; Styling Lounge</div>
+              <div class="frame-cap">Climate-controlled styling bays and reclining spa basins.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bench-strip">
+        <div class="bench-cell"><div class="bench-val tabular">4.8 ★</div><div class="bench-lbl">Overall Guest Rating</div></div>
+        <div class="bench-cell"><div class="bench-val tabular">118</div><div class="bench-lbl">Verified Client Reviews</div></div>
+        <div class="bench-cell"><div class="bench-val">Unisex &amp; Bridal</div><div class="bench-lbl">Dedicated Family Atelier</div></div>
+        <div class="bench-cell"><div class="bench-val tabular">10 AM – 8:30 PM</div><div class="bench-lbl">Open All 7 Days</div></div>
+      </div>
+    </div>
+
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <span>Precision Haircuts</span><span>·</span><span>Mirror-Shine Keratin</span><span>·</span>
+        <span>Royal Bengali Bridal</span><span>·</span><span>Custom Gel Nail Artistry</span><span>·</span>
+        <span>24K Gold Radiance Facials</span><span>·</span><span>Botanical Steam Hair Spa</span><span>·</span>
+        <span>Precision Haircuts</span><span>·</span><span>Mirror-Shine Keratin</span><span>·</span>
+        <span>Royal Bengali Bridal</span><span>·</span><span>Custom Gel Nail Artistry</span><span>·</span>
+      </div>
+    </div>
+
+    <section id="services" class="pad reveal">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Curated Treatment Menu</p>
+            <h2 class="sec-h2">Signature Hair, Skin, Nail &amp; Bridal Rituals</h2>
+          </div>
+          <div class="tabs" id="service-tabs"></div>
+        </div>
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <section id="packages" class="pad reveal" style="background:#0A0A0D;">
+      <div class="container">
+        <p class="kicker">Curated Combos &amp; Bridal Suites</p>
+        <h2 class="sec-h2">Signature Packages</h2>
+        <div class="pkg-grid">
+          <article class="pkg-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--stone);">
+                  <span style="color:var(--gold-bright);">Most Requested · Hair Transformation</span>
+                  <span class="tabular">180 min</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;padding-bottom:16px;border-bottom:1px solid var(--line);">
+                  <h3 style="font-size:28px;">Glass-Hair Keratin &amp; Precision Cut Duo</h3>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div class="serif tabular" style="font-size:30px;color:var(--gold-bright);">₹3,799</div>
+                    <div class="tabular" style="font-size:12px;color:var(--stone);"><span style="text-decoration:line-through;">₹4,498</span> · <span style="color:var(--gold-bright);">Save ₹699</span></div>
+                  </div>
+                </div>
+                <ul class="pkg-list">
+                  <li>✓ Mirror-Shine Formaldehyde-Free Keratin Smoothening</li><li>✓ Customized Face-Framing Layer or Trim Cut</li><li>✓ Botanical Post-Keratin Silk Serum Blowout</li><li>✓ Complimentary Hair Wash &amp; Scalp Check at 72 Hours</li>
+                </ul>
+              </div>
+              <button class="btn-outline" style="width:100%;justify-content:center;margin-top:24px;" onclick="openBooking('Glass-Hair Keratin &amp; Precision Cut Duo')">Book This Package</button>
+            </article><article class="pkg-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--stone);">
+                  <span style="color:var(--gold-bright);">Bridal Couture · Complete Wedding Prep</span>
+                  <span class="tabular">Pre-Bridal + Wedding Day</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;padding-bottom:16px;border-bottom:1px solid var(--line);">
+                  <h3 style="font-size:28px;">Royal Bengali Bridal &amp; Pre-Bridal Suite</h3>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div class="serif tabular" style="font-size:30px;color:var(--gold-bright);">₹18,999</div>
+                    <div class="tabular" style="font-size:12px;color:var(--stone);"><span style="text-decoration:line-through;">₹21,498</span> · <span style="color:var(--gold-bright);">Save ₹2,499</span></div>
+                  </div>
+                </div>
+                <ul class="pkg-list">
+                  <li>✓ Waterproof HD or Airbrush Bridal Makeup &amp; Eye Artistry</li><li>✓ Traditional Bengali Saree Draping, Mukut &amp; Floral Chignon</li><li>✓ 24K Gold Radiance Facial + Full Body De-Tan Polish</li><li>✓ Gel Bridal Nail Extensions with Champagne Foil Accent</li>
+                </ul>
+              </div>
+              <button class="btn-outline" style="width:100%;justify-content:center;margin-top:24px;" onclick="openBooking('Royal Bengali Bridal &amp; Pre-Bridal Suite')">Book This Package</button>
+            </article><article class="pkg-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--stone);">
+                  <span style="color:var(--gold-bright);">Festive &amp; Party · Nails + Skin</span>
+                  <span class="tabular">150 min</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;padding-bottom:16px;border-bottom:1px solid var(--line);">
+                  <h3 style="font-size:28px;">Festive Radiance &amp; Gel Nail Artistry Set</h3>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div class="serif tabular" style="font-size:30px;color:var(--gold-bright);">₹2,999</div>
+                    <div class="tabular" style="font-size:12px;color:var(--stone);"><span style="text-decoration:line-through;">₹3,698</span> · <span style="color:var(--gold-bright);">Save ₹699</span></div>
+                  </div>
+                </div>
+                <ul class="pkg-list">
+                  <li>✓ Sculpted Gel Nail Extensions with Custom Floral or Chrome Art</li><li>✓ O3+ De-Tan &amp; Illuminating Glass-Skin Clean-Up</li><li>✓ Signature Volume Blowout &amp; Soft Curls Styling</li>
+                </ul>
+              </div>
+              <button class="btn-outline" style="width:100%;justify-content:center;margin-top:24px;" onclick="openBooking('Festive Radiance &amp; Gel Nail Artistry Set')">Book This Package</button>
+            </article><article class="pkg-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--stone);">
+                  <span style="color:var(--gold-bright);">Men’s Grooming · Executive Ritual</span>
+                  <span class="tabular">90 min</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;padding-bottom:16px;border-bottom:1px solid var(--line);">
+                  <h3 style="font-size:28px;">Gentleman’s Executive Grooming Pass</h3>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div class="serif tabular" style="font-size:30px;color:var(--gold-bright);">₹1,499</div>
+                    <div class="tabular" style="font-size:12px;color:var(--stone);"><span style="text-decoration:line-through;">₹1,747</span> · <span style="color:var(--gold-bright);">Save ₹248</span></div>
+                  </div>
+                </div>
+                <ul class="pkg-list">
+                  <li>✓ Precision Scissor &amp; Fade Haircut with Menthol Detox Wash</li><li>✓ Hot Towel Aromatherapy Beard Sculpt &amp; Conditioning Oil</li><li>✓ Charcoal Deep-Pore Detox Facial &amp; Shoulder Relaxation</li>
+                </ul>
+              </div>
+              <button class="btn-outline" style="width:100%;justify-content:center;margin-top:24px;" onclick="openBooking('Gentleman’s Executive Grooming Pass')">Book This Package</button>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="pad reveal">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Elite Framed Portfolio</p>
+            <h2 class="sec-h2">Inside Our Studio &amp; Transformations</h2>
+          </div>
+          <div class="tabs" id="gallery-tabs"></div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section id="heritage" class="pad reveal" style="background:#0A0A0D;">
+      <div class="container">
+        <div class="split-2">
+          <div class="elite-frame" onclick="openLightboxByIndex(9)">
+            <span class="corner c-tl"></span><span class="corner c-tr"></span>
+            <span class="corner c-bl"></span><span class="corner c-br"></span>
+            <div class="frame-inner" style="min-height:460px;">
+              <img src="./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.40_AM__1__7a6d3980.jpeg" alt="Habib's Heritage Wall" />
+              <div class="frame-scrim">
+                <div class="frame-tag">Client Hospitality</div>
+                <div class="frame-title">The Habib’s Legacy in Egra</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center;">
+            <p class="kicker">The Habib's Egra Standard</p>
+            <h2 class="sec-h2">Hygiene, Precision &amp; Family Comfort</h2>
+            <div class="pillars-grid">
+              <div class="pillar">
+                  <div class="serif tabular" style="font-size:21px;color:var(--gold-bright);">01</div>
+                  <h3 style="font-size:24px;margin-top:4px;">Authentic Habib’s Craftsmanship</h3>
+                  <p style="font-size:14px;color:var(--stone);margin-top:6px;">Trained stylists practicing structured sectioning, face-geometry cutting, and ammonia-safe color formulation for men, women, and children.</p>
+                </div><div class="pillar">
+                  <div class="serif tabular" style="font-size:21px;color:var(--gold-bright);">02</div>
+                  <h3 style="font-size:24px;margin-top:4px;">Clinical Hygiene &amp; Sterile Tools</h3>
+                  <p style="font-size:14px;color:var(--stone);margin-top:6px;">Every comb, clipper, and manicure instrument is UV-sanitized between appointments alongside fresh single-use towels at our reclining wash bays.</p>
+                </div><div class="pillar">
+                  <div class="serif tabular" style="font-size:21px;color:var(--gold-bright);">03</div>
+                  <h3 style="font-size:24px;margin-top:4px;">Genuine Salon-Grade Formulations</h3>
+                  <p style="font-size:14px;color:var(--stone);margin-top:6px;">Exclusively authentic L’Oréal Professionnel, Schwarzkopf, O3+, and botanical keratin serums—transparently mixed in front of every guest.</p>
+                </div><div class="pillar">
+                  <div class="serif tabular" style="font-size:21px;color:var(--gold-bright);">04</div>
+                  <h3 style="font-size:24px;margin-top:4px;">Bespoke Bridal &amp; Family Suites</h3>
+                  <p style="font-size:14px;color:var(--stone);margin-top:6px;">Dedicated comfort for multi-member wedding bookings, pre-bridal countdowns, and relaxed weekend family grooming in Purushottampur.</p>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="pad reveal">
+      <div class="container">
+        <div class="sec-head" style="padding-bottom:28px;border-bottom:1px solid var(--line);">
+          <div>
+            <p class="kicker">Client Voices · Egra</p>
+            <h2 class="sec-h2">Rated 4.8 ★ Across 118 Reviews</h2>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--stone);">
+                  <span>Verified Guest · Egra</span>
+                  <span class="tabular" style="color:var(--gold-bright);">★ 5.0</span>
+                </div>
+                <p style="margin-top:16px;font-size:15px;color:#E5E0D5;">&ldquo;Got my keratin smoothening and feathered layers done before a family wedding. Even in coastal humidity my hair feels silky and effortless. Truly a five-star standard right here opposite Jhatu Lal High School.&rdquo;</p>
+              </div>
+              <div style="margin-top:20px;">
+                <div class="serif" style="font-size:21px;">Ananya Jana</div>
+                <div style="font-size:12px;color:var(--stone);">Mirror-Shine Keratin &amp; Layer Cut</div>
+              </div>
+            </article><article class="review-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--stone);">
+                  <span>Verified Guest · Purushottampur</span>
+                  <span class="tabular" style="color:var(--gold-bright);">★ 4.9</span>
+                </div>
+                <p style="margin-top:16px;font-size:15px;color:#E5E0D5;">&ldquo;Spotless hygiene, calm air-conditioned ambience, and stylists who actually listen before picking up the scissors. The reclining hair wash lounge is the best relaxation spot in Egra.&rdquo;</p>
+              </div>
+              <div style="margin-top:20px;">
+                <div class="serif" style="font-size:21px;">Soumyajit Maity</div>
+                <div style="font-size:12px;color:var(--stone);">Executive Cut &amp; Botanical Hair Spa</div>
+              </div>
+            </article><article class="review-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--stone);">
+                  <span>Verified Family Visit</span>
+                  <span class="tabular" style="color:var(--gold-bright);">★ 4.8</span>
+                </div>
+                <p style="margin-top:16px;font-size:15px;color:#E5E0D5;">&ldquo;Our entire family booked here for reception styling and nail artistry. The floral gel nails lasted three weeks without a chip and the staff treated every guest with warm professionalism.&rdquo;</p>
+              </div>
+              <div style="margin-top:20px;">
+                <div class="serif" style="font-size:21px;">Rupsa &amp; Debashis Roy</div>
+                <div style="font-size:12px;color:var(--stone);">Bridal Glam &amp; Gel Nail Extensions</div>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pad reveal" style="background:#0A0A0D;">
+      <div class="container">
+        <div class="split-2">
+          <div>
+            <p class="kicker">Guest Guide</p>
+            <h2 class="sec-h2">Frequently Asked Questions</h2>
+          </div>
+          <div style="border-top:1px solid var(--line);">
+            <div class="faq-item open">
+                <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                  <span>Do I need a prior appointment, or are walk-in guests welcome?</span><span>+</span>
+                </button>
+                <p class="faq-ans">Walk-in guests are welcome daily between 10:00 AM and 8:30 PM. However, for keratin smoothening, gel nail extensions, weekend evenings, and bridal consultations, reserving a time slot via WhatsApp or calling 090461 74710 guarantees zero wait time.</p>
+              </div><div class="faq-item ">
+                <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                  <span>Which hair and skin product brands are used during treatments?</span><span>+</span>
+                </button>
+                <p class="faq-ans">We use strictly sealed, authentic salon-grade formulations including L’Oréal Professionnel, Schwarzkopf Professional, O3+ Clinical Skin Care, and formaldehyde-free keratin serums—always unsealed and mixed transparently in front of you.</p>
+              </div><div class="faq-item ">
+                <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                  <span>How early should we book Bengali Bridal and family wedding slots?</span><span>+</span>
+                </button>
+                <p class="faq-ans">During peak wedding seasons in Purba Medinipur, we recommend reserving bridal and family reception slots 3 to 6 weeks in advance so we can schedule your pre-bridal skin and hair prep comfortably.</p>
+              </div><div class="faq-item ">
+                <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                  <span>What hygiene protocols are followed at the wash and nail stations?</span><span>+</span>
+                </button>
+                <p class="faq-ans">All scissors, combs, clippers, and nail cuticle tools undergo UV cabinet sterilization between every client. Fresh sanitized towels and disposable capes are provided at each station.</p>
+              </div><div class="faq-item ">
+                <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                  <span>What payment methods are accepted at Habib’s Egra?</span><span>+</span>
+                </button>
+                <p class="faq-ans">We accept UPI (Google Pay, PhonePe, Paytm), debit and credit cards, and cash at the reception desk.</p>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="pad reveal" style="border-bottom:none;">
+      <div class="container">
+        <div class="split-2" style="grid-template-columns:1fr 1fr;">
+          <div style="border:1px solid var(--line);background:#0C0C10;padding:38px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <p class="kicker">Visit The Atelier</p>
+              <h2 class="sec-h2">Purushottampur, Egra</h2>
+              <p style="margin-top:18px;font-size:15px;color:#E5E0D5;">Rishi Bankim Sarani, opposite of Egra Jhatu Lal High School, Purushottampur, Egra, West Bengal 721429</p>
+              <p style="margin-top:20px;" class="serif tabular"><a href="tel:+919046174710" style="font-size:30px;color:var(--gold-bright);">090461 74710</a></p>
+              <p style="margin-top:6px;font-size:13px;color:var(--stone);">Open Daily · 10:00 AM – 8:30 PM</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);">
+              <button class="btn-gold" onclick="openBooking()">Book Appointment</button>
+              <a class="btn-outline" href="https://wa.me/919046174710?text=Hello%20Habib's%20Hair%20%26%20Beauty%20Family%20Salon%20Egra%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=Habib%27s+Hair+%26+Beauty+family+salon+Egra+Rishi+Bankim+Sarani+Purushottampur+Egra+West+Bengal+721429" target="_blank" rel="noopener">Directions</a>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="elite-frame" onclick="openLightboxByIndex(2)">
+              <span class="corner c-tl"></span><span class="corner c-tr"></span>
+              <span class="corner c-bl"></span><span class="corner c-br"></span>
+              <div class="frame-inner" style="height:260px;">
+                <img src="./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.39_AM_d2cc315b.jpeg" alt="Hair Spa &amp; Recliner Wash Bay" />
+                <div class="frame-scrim">
+                  <div class="frame-tag">Relaxation Bay · Egra</div>
+                  <div class="frame-title">Private Hair Spa &amp; Recliner Wash Bay</div>
+                </div>
+              </div>
+            </div>
+            <div style="border:1px solid var(--line);background:var(--surface);padding:8px;">
+              <iframe title="Salon Map" src="https://maps.google.com/maps?q=Habib%27s+Hair+%26+Beauty+family+salon+Egra+Rishi+Bankim+Sarani+Purushottampur+Egra+West+Bengal+721429&t=&z=16&ie=UTF8&iwloc=&output=embed" style="width:100%;height:210px;border:0;filter:grayscale(40%) contrast(110%);opacity:0.85;" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;">
+      <div>
+        <div class="serif" style="font-size:22px;color:var(--ivory);">Habib's Hair &amp; Beauty family salon Egra</div>
+        <div style="margin-top:4px;">Rishi Bankim Sarani, opposite of Egra Jhatu Lal High School, Purushottampur, Egra, West Bengal 721429</div>
+      </div>
+      <div>&copy; 2026 Habib's Egra · 090461 74710</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+919046174710">Call</a>
+    <a href="https://wa.me/919046174710?text=Hello%20Habib's%20Hair%20%26%20Beauty%20Family%20Salon%20Egra%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" style="border-left:1px solid var(--line);border-right:1px solid var(--line);">WhatsApp</a>
+    <button class="m-book" onclick="openBooking()">Book Now</button>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="overlay" onclick="if(event.target===this) closeBooking()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;">
+        <div>
+          <div class="kicker">Concierge Reservation</div>
+          <h3 style="font-size:30px;">Reserve Your Chair</h3>
+        </div>
+        <button class="btn-outline" style="padding:6px 12px;" onclick="closeBooking()">✕</button>
+      </div>
+      <form onsubmit="submitBooking(event)" style="margin-top:16px;">
+        <div class="field"><label>Full Name</label><input id="bk-name" required placeholder="Your Name" /></div>
+        <div class="field"><label>Mobile Number</label><input id="bk-phone" required placeholder="10-digit mobile number" /></div>
+        <div class="field"><label>Treatment or Package</label><select id="bk-service"></select></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="field"><label>Date</label><input id="bk-date" type="date" required /></div>
+          <div class="field"><label>Time</label><select id="bk-time"><option>10:30 AM</option><option selected>12:00 PM</option><option>02:00 PM</option><option>04:00 PM</option><option>05:30 PM</option><option>07:00 PM</option></select></div>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%;margin-top:20px;padding:13px;">Confirm via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="overlay" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span id="lb-count" class="tabular" style="font-size:12px;color:var(--gold-bright);"></span>
+        <button class="btn-outline" style="padding:6px 12px;" onclick="closeLightbox()">✕</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;">
+        <div>
+          <h3 id="lb-title" style="font-size:26px;"></h3>
+          <p id="lb-cap" style="font-size:13px;color:var(--stone);"></p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-outline" onclick="stepLightbox(-1)">← Prev</button>
+          <button class="btn-outline" onclick="stepLightbox(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = ["Hair & Keratin","Skin & Facials","Nails & Artistry","Bridal & Groom","Men's Grooming"];
+    const SERVICES = [{"id":"hair-keratin","name":"Mirror-Shine Keratin & Smoothening","category":"Hair & Keratin","duration":"150 min","price":"₹3,499","description":"Formaldehyde-free protein infusion sealed with thermal precision for frizz-free, glass-smooth radiance lasting up to 5 months.","signature":true},{"id":"hair-layered-cut","name":"Signature Precision Cut & Blowout","category":"Hair & Keratin","duration":"60 min","price":"₹599","description":"Bespoke face-framing layers or structured bob tailored to hair density, finished with botanical serum and salon blowout.","signature":true},{"id":"hair-botox","name":"Deep Reconstruction Hair Botox","category":"Hair & Keratin","duration":"120 min","price":"₹3,999","description":"Intensive collagen and amino-acid repair ritual designed to restore elasticity, thickness, and natural lustre to stressed strands."},{"id":"hair-color","name":"Global Color, Peekaboo & Balayage","category":"Hair & Keratin","duration":"135 min","price":"₹2,799","description":"Ammonia-free dimensional color crafted with L’Oréal & Schwarzkopf pigments, complete with bond-protecting post-color mask."},{"id":"hair-spa","name":"Steam Infusion Botanical Hair Spa","category":"Hair & Keratin","duration":"50 min","price":"₹999","description":"Reclining lounge wash ritual paired with acupressure scalp massage, micro-mist steam dome, and deep cuticle nourishment."},{"id":"skin-gold","name":"24K Gold Radiance Couture Facial","category":"Skin & Facials","duration":"75 min","price":"₹2,199","description":"Multi-step lymphatic sculpting massage with 24K gold leaf serum to brighten dullness and restore luminous bridal firmness.","signature":true},{"id":"skin-hydra","name":"Hydra-Glow Glass Skin Ritual","category":"Skin & Facials","duration":"65 min","price":"₹2,499","description":"Gentle ultrasonic exfoliation, hyaluronic infusion, and cryo-soothing mask for visibly dewy, pore-refined skin."},{"id":"skin-detan","name":"O3+ De-Tan & Illuminating Polish","category":"Skin & Facials","duration":"45 min","price":"₹899","description":"Targets sun pigmentation and uneven tone on face and neck with soothing milk-peptide calming compresses."},{"id":"skin-cleanup","name":"Clarifying Botanical Clean-Up","category":"Skin & Facials","duration":"40 min","price":"₹699","description":"Deep pore steam purification, gentle blackhead extraction, and tea-tree balancing veil for fresh weekly maintenance."},{"id":"nail-extensions","name":"Sculpted Gel & Acrylic Extensions","category":"Nails & Artistry","duration":"90 min","price":"₹1,499","description":"Custom almond, coffin, or stiletto tips built for featherlight durability and finished with high-gloss UV gel polish.","signature":true},{"id":"nail-floral","name":"Bespoke Floral & Crystal Nail Art","category":"Nails & Artistry","duration":"105 min","price":"₹1,899","description":"Hand-painted botanical motifs, French tips, champagne glitter accents, and precision rhinestone placement."},{"id":"nail-spa-pedi","name":"Rose & Sea-Salt Luxury Pedicure","category":"Nails & Artistry","duration":"60 min","price":"₹949","description":"Warm mineral soak, callus refinement, rose-petal exfoliation scrub, reflexology foot massage, and gel-finish buff."},{"id":"bridal-hd","name":"Royal Bengali Bridal HD & Airbrush","category":"Bridal & Groom","duration":"210 min","price":"₹12,999","description":"Waterproof HD or airbrush complexion, traditional mukut & saree draping, floral bun artistry, and lash customization.","signature":true},{"id":"bridal-pre","name":"14-Day Pre-Bridal Radiance Suite","category":"Bridal & Groom","duration":"4 Visits","price":"₹8,499","description":"Curated countdown featuring body polishing, 24K facial, hair spa, wax & threading perfection, and bridal gel nails."},{"id":"bridal-party","name":"Reception & Sangeet Party Glam","category":"Bridal & Groom","duration":"90 min","price":"₹3,999","description":"Editorial soft-glam makeup with long-wear sculpted waves or sleek chignon for family celebrations and engagements."},{"id":"men-cut","name":"Executive Haircut & Detox Wash","category":"Men's Grooming","duration":"40 min","price":"₹299","description":"Precision scissor and taper fade architecture followed by an invigorating menthol wash and styled matte finish.","signature":true},{"id":"men-beard","name":"Hot Towel Beard Sculpt & Ritual","category":"Men's Grooming","duration":"30 min","price":"₹249","description":"Razor-sharp cheek and neckline contouring, aromatic steam towel wrap, and cedarwood beard conditioning oil."},{"id":"men-facial","name":"Charcoal Detox & Anti-Tan Facial","category":"Men's Grooming","duration":"50 min","price":"₹1,199","description":"Activated bamboo charcoal deep cleanse tailored for thicker skin to clear congestion and restore matte clarity."}];
+    const PACKAGES = [{"id":"pkg-keratin-gloss","tierLabel":"Most Requested · Hair Transformation","name":"Glass-Hair Keratin & Precision Cut Duo","price":"₹3,799","regularPrice":"₹4,498","savingsLabel":"Save ₹699","duration":"180 min","inclusions":["Mirror-Shine Formaldehyde-Free Keratin Smoothening","Customized Face-Framing Layer or Trim Cut","Botanical Post-Keratin Silk Serum Blowout","Complimentary Hair Wash & Scalp Check at 72 Hours"]},{"id":"pkg-bridal-couture","tierLabel":"Bridal Couture · Complete Wedding Prep","name":"Royal Bengali Bridal & Pre-Bridal Suite","price":"₹18,999","regularPrice":"₹21,498","savingsLabel":"Save ₹2,499","duration":"Pre-Bridal + Wedding Day","inclusions":["Waterproof HD or Airbrush Bridal Makeup & Eye Artistry","Traditional Bengali Saree Draping, Mukut & Floral Chignon","24K Gold Radiance Facial + Full Body De-Tan Polish","Gel Bridal Nail Extensions with Champagne Foil Accent"]},{"id":"pkg-glow-nails","tierLabel":"Festive & Party · Nails + Skin","name":"Festive Radiance & Gel Nail Artistry Set","price":"₹2,999","regularPrice":"₹3,698","savingsLabel":"Save ₹699","duration":"150 min","inclusions":["Sculpted Gel Nail Extensions with Custom Floral or Chrome Art","O3+ De-Tan & Illuminating Glass-Skin Clean-Up","Signature Volume Blowout & Soft Curls Styling"]},{"id":"pkg-gentleman-royal","tierLabel":"Men’s Grooming · Executive Ritual","name":"Gentleman’s Executive Grooming Pass","price":"₹1,499","regularPrice":"₹1,747","savingsLabel":"Save ₹248","duration":"90 min","inclusions":["Precision Scissor & Fade Haircut with Menthol Detox Wash","Hot Towel Aromatherapy Beard Sculpt & Conditioning Oil","Charcoal Deep-Pore Detox Facial & Shoulder Relaxation"]}];
+    const GALLERY = [{"id":"photo-interior-panoramic","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.45_AM__2__ff16118f.jpeg","title":"Grand Salon Floor & Reception Lounge","caption":"Spacious climate-controlled studio floor featuring illuminated cove ceilings, custom styling bays, and welcoming family seating.","category":"Salon Lounge","span":"wide","treatmentTag":"Main Atelier · Purushottampur, Egra"},{"id":"photo-keratin-mirror","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.45_AM__3__cd961fa0.jpeg","title":"Mirror-Shine Keratin Transformation","caption":"Ultra-sleek, light-reflecting glass-hair finish achieved through our signature protein smoothening and thermal lock.","category":"Hair Studio","span":"tall","treatmentTag":"Keratin & Smoothening"},{"id":"photo-wash-lounge","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.39_AM_d2cc315b.jpeg","title":"Private Hair Spa & Recliner Wash Bay","caption":"Ergonomic leather reclining stations paired with ceramic backwash basins and micro-mist steamer therapy.","category":"Salon Lounge","span":"standard","treatmentTag":"Hair Spa & Scalp Care"},{"id":"photo-layered-blowout","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.44_AM_57deb640.jpeg","title":"Feathered Layers & Botanical Gloss","caption":"Soft face-framing movement and effortless salon bounce photographed against our signature emerald botanical wall.","category":"Hair Studio","span":"standard","treatmentTag":"Precision Layer Cut"},{"id":"photo-crimson-updo","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.40_AM_871d25f7.jpeg","title":"Crimson Peekaboo Color & Sculpted Twist","caption":"Vibrant under-layer ruby tint revealed beneath an architectural French twist and voluminous crown bun.","category":"Hair Studio","span":"standard","treatmentTag":"Custom Hair Color & Updo"},{"id":"photo-floral-nails","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.46_AM_56825990.jpeg","title":"Cerulean Almond Nails & Hand-Painted Florals","caption":"Bespoke gel extensions featuring crisp sky-blue lacquer, delicate hand-painted petals, and crystal accents.","category":"Nail Artistry","span":"standard","treatmentTag":"Custom Nail Artistry"},{"id":"photo-styling-corridor","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.45_AM_87932704.jpeg","title":"Executive Styling Stations & Mirror Gallery","caption":"Dedicated hydraulic grooming chairs aligned beneath recessed warm cove illumination for unhurried consultations.","category":"Salon Lounge","span":"wide","treatmentTag":"Unisex Styling Bay"},{"id":"photo-glitter-nails","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.45_AM__1__9f0c1784.jpeg","title":"Ruby Gel Extensions & Gold Foil Accent","caption":"High-gloss berry-crimson sculpted extensions balanced with champagne-gold glitter ring fingers for festive occasions.","category":"Nail Artistry","span":"standard","treatmentTag":"Festive Gel Extensions"},{"id":"photo-silk-smoothing","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.46_AM__1__a04d0b37.jpeg","title":"Botanical Silk Straightening Finish","caption":"Weightless curtain-straight length with zero stiffness and healthy natural shine from root to tip.","category":"Hair Studio","span":"tall","treatmentTag":"Hair Botox & Silk Press"},{"id":"photo-habibs-heritage","src":"./assets/aistudio/WhatsApp_Image_2026-12-30_at_11.53.40_AM__1__7a6d3980.jpeg","title":"The Habib’s Legacy in Egra","caption":"Delighted guests at our iconic Habib’s Hair & Beauty portrait wall—bringing decades of trusted mastery to Purushottampur.","category":"Salon Lounge","span":"standard","treatmentTag":"Client Hospitality"}];
+    let activeCat = CATEGORIES[0];
+    let activeGal = 'All';
+    let lbIndex = 0;
+
+    function renderServices() {
+      const tabs = document.getElementById('service-tabs');
+      tabs.innerHTML = CATEGORIES.map(c =>
+        '<button class="tab-btn ' + (c===activeCat?'active':'') + '" onclick="activeCat=\'' + c.replace(/'/g,"\\'") + '\';renderServices()">' + c + '</button>'
+      ).join('');
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = SERVICES.filter(s => s.category === activeCat).map((s, i) =>
+        '<div class="service-row"><div><div class="service-top"><div><div style="font-size:11px;color:var(--stone);">0'+(i+1)+' · '+s.duration+'</div><h3 style="font-size:24px;margin-top:4px;">'+s.name+'</h3></div><div class="service-price tabular">'+s.price+'</div></div><p style="margin-top:10px;font-size:14px;color:var(--stone);">'+s.description+'</p></div><div style="margin-top:14px;"><button style="background:none;border:none;color:#D8D3C8;font-size:12px;font-weight:500;" onclick="openBooking(\''+s.name.replace(/'/g,"\\'")+'\')">Reserve ↗</button></div></div>'
+      ).join('');
+    }
+
+    function renderGallery() {
+      const filters = ['All','Salon Lounge','Hair Studio','Nail Artistry'];
+      document.getElementById('gallery-tabs').innerHTML = filters.map(f =>
+        '<button class="tab-btn ' + (f===activeGal?'active':'') + '" onclick="activeGal=\'' + f + '\';renderGallery()">' + f + '</button>'
+      ).join('');
+      const items = activeGal === 'All' ? GALLERY : GALLERY.filter(g => g.category === activeGal);
+      document.getElementById('gallery-grid').innerHTML = items.map(g => {
+        const idx = GALLERY.findIndex(x => x.id === g.id);
+        const cls = (activeGal === 'All' && g.span === 'wide') ? 'elite-frame span-2' : 'elite-frame';
+        return '<div class="'+cls+'" onclick="openLightboxByIndex('+idx+')"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="frame-inner"><img src="'+g.src+'" alt="'+g.title+'" loading="lazy"/><div class="frame-scrim"><div class="frame-tag">'+g.treatmentTag+'</div><div class="frame-title">'+g.title+'</div><div class="frame-cap">'+g.caption+'</div></div></div></div>';
+      }).join('');
+    }
+
+    function openBooking(serviceName) {
+      const sel = document.getElementById('bk-service');
+      const allOpts = SERVICES.map(s => '<option value="'+s.name+'">'+s.name+' ('+s.price+')</option>').concat(
+        PACKAGES.map(p => '<option value="'+p.name+'">Package: '+p.name+' ('+p.price+')</option>')
+      );
+      sel.innerHTML = allOpts.join('');
+      if (serviceName) sel.value = serviceName;
+      document.getElementById('bk-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('booking-modal').classList.add('open');
+    }
+    function closeBooking() { document.getElementById('booking-modal').classList.remove('open'); }
+    function submitBooking(e) {
+      e.preventDefault();
+      const msg = "Hello Habib's Egra! Appointment Request:\nName: " + document.getElementById('bk-name').value +
+        "\nMobile: " + document.getElementById('bk-phone').value +
+        "\nService: " + document.getElementById('bk-service').value +
+        "\nDate: " + document.getElementById('bk-date').value + " at " + document.getElementById('bk-time').value;
+      window.open('https://wa.me/919046174710?text=' + encodeURIComponent(msg), '_blank');
+      closeBooking();
+    }
+
+    function openLightboxByIndex(idx) {
+      lbIndex = idx;
+      const p = GALLERY[lbIndex];
+      document.getElementById('lb-img').src = p.src;
+      document.getElementById('lb-title').textContent = p.title;
+      document.getElementById('lb-cap').textContent = p.caption;
+      document.getElementById('lb-count').textContent = String(lbIndex+1).padStart(2,'0') + ' / ' + String(GALLERY.length).padStart(2,'0');
+      document.getElementById('lightbox-modal').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox-modal').classList.remove('open'); }
+    function stepLightbox(dir) { openLightboxByIndex((lbIndex + dir + GALLERY.length) % GALLERY.length); }
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    renderServices();
+    renderGallery();
+  </script>
+</body>
+</html>
